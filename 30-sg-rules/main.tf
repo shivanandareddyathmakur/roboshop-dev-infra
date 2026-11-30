@@ -142,6 +142,51 @@ resource "aws_security_group_rule" "catalogue_bastion" {
     type           = "ingress"
 }
 
+resource "aws_security_group_rule" "user_bastion" {
+    security_group_id = local.user_sg_id
+    source_security_group_id   = local.bastion_sg_id 
+    from_port         = 22
+    protocol       = "tcp"
+    to_port           = 22
+    type           = "ingress"
+}
+
+resource "aws_security_group_rule" "cart_bastion" {
+    security_group_id = local.cart_sg_id
+    source_security_group_id   = local.bastion_sg_id 
+    from_port         = 22
+    protocol       = "tcp"
+    to_port           = 22
+    type           = "ingress"
+}
+
+resource "aws_security_group_rule" "payment_bastion" {
+    security_group_id = local.payment_sg_id
+    source_security_group_id   = local.bastion_sg_id 
+    from_port         = 22
+    protocol       = "tcp"
+    to_port           = 22
+    type           = "ingress"
+}
+
+resource "aws_security_group_rule" "shipping_bastion" {
+    security_group_id = local.shipping_sg_id
+    source_security_group_id   = local.bastion_sg_id 
+    from_port         = 22
+    protocol       = "tcp"
+    to_port           = 22
+    type           = "ingress"
+}
+
+resource "aws_security_group_rule" "frontend_bastion" {
+    security_group_id = local.frontend_sg_id
+    source_security_group_id   = local.bastion_sg_id 
+    from_port         = 22
+    protocol       = "tcp"
+    to_port           = 22
+    type           = "ingress"
+}
+
 
 
 resource "aws_security_group_rule" "catalogue_backend_alb" {
@@ -189,3 +234,11 @@ resource "aws_security_group_rule" "payment_backend_alb" {
   to_port           = 8080
 }
 
+resource "aws_security_group_rule" "backend_alb_frontend" {
+    security_group_id = local.backend_alb_sg_id
+    source_security_group_id   = local.frontend_sg_id 
+    from_port         = 22
+    protocol       = "tcp"
+    to_port           = 22
+    type           = "ingress"
+}
