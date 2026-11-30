@@ -15,4 +15,9 @@ sudo yum -y install terraform
 #without running databases seperately we are giving in bastion user data to configure all the databases
 
 cd /home/ec2-user
-git clone 
+git clone https://github.com/shivanandareddyathmakur/roboshop-dev-infra.git
+chown ec2-user:ec2-user -R roboshop-dev-infra
+cd roboshop-dev-infra/40-databases
+terraform init
+terraform apply -auto-approve
+
