@@ -7,8 +7,8 @@
 
 module "components" {
     #source = "../../terraform-roboshop-components"
+    source = "git::https://github.com/shivanandareddyathmakur/terraform-roboshop-components.git?ref=main"
     for_each = var.components
-    source = "git::https://github.com/shivanandareddyathmakur/roboshop-dev-infra.git?ref=main"
     component = each.key
     rule_priority = each.value.rule_priority
 
